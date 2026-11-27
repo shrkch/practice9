@@ -1,0 +1,42 @@
+digraph WarehouseActivity {
+    graph [bgcolor=white, pad=0.15, nodesep=0.34, ranksep=0.37];
+    node [shape=box, style="rounded,filled", fillcolor="#EAF2F8", color="#355985",
+          fontname="Times New Roman", fontsize=13, margin="0.15,0.10"];
+    edge [fontname="Times New Roman", fontsize=12, color="#455269", fontcolor="#273348"];
+
+    start [label="Начало", shape=oval, fillcolor="#E3EFDF"];
+    request [label="Получить операцию, код и количество"];
+    lookup [label="Найти позицию по коду"];
+    found [label="Позиция есть?", shape=diamond, fillcolor="#FFF2CC"];
+    positive [label="Количество > 0?", shape=diamond, fillcolor="#FFF2CC"];
+    kind [label="Приход?", shape=diamond, fillcolor="#FFF2CC"];
+    receive [label="Увеличить остаток\nshortfall = 0"];
+    fits [label="Запрос ≤ остатка?", shape=diamond, fillcolor="#FFF2CC"];
+    full [label="Выдать весь запрос\nshortfall = 0"];
+    partial [label="Выдать доступное количество\nshortfall = запрос − выдано", fillcolor="#DDEBFA"];
+    record [label="Записать StockMovement"];
+    missing [label="Ошибка: код не найден", fillcolor="#FCE4D6"];
+    bad [label="Ошибка: количество ≤ 0", fillcolor="#FCE4D6"];
+    overflow [label="Ошибка: переполнение", fillcolor="#FCE4D6"];
+    end [label="Завершение", shape=oval, fillcolor="#E3EFDF"];
+
+    start -> request -> lookup -> found;
+    found -> positive [label="да"];
+    found -> missing [label="нет"];
+    positive -> kind [label="да"];
+    positive -> bad [label="нет"];
+    kind -> receive [label="да"];
+    kind -> fits [label="нет"];
+    receive -> record [label="успех"];
+    receive -> overflow [label="ошибка"];
+    fits -> full [label="да"];
+    fits -> partial [label="нет"];
+    full -> record;
+    partial -> record;
+    record -> end;
+    missing -> end;
+    bad -> end;
+    overflow -> end;
+    {rank=same; receive; fits}
+    {rank=same; overflow; full; partial}
+}

@@ -1,0 +1,19 @@
+digraph WarehouseClasses {
+    graph [bgcolor=white, pad=0.18, nodesep=0.31, ranksep=0.55];
+    node [shape=record, style=filled, fillcolor="#F0F5FA", color="#355985",
+          fontname="Times New Roman", fontsize=13, margin="0.13,0.10"];
+    edge [color="#455269", fontname="Times New Roman", fontsize=12];
+    check [label="{SelfCheck|+ main(String[]) : void\l}"];
+    wh [label="{Warehouse|- items : Map\<String, StockItem\>\l- movements : List\<StockMovement\>\l|+ addItem(StockItem) : void\l+ receive(String, int) : void\l+ issue(String, int) : void\l+ findByCategory(Category) : List\l+ totalsByCategory() : Map\l+ itemsCount() : int\l+ movementsCount() : int\l+ getMovements() : List\l+ addShortfallAmount(Warehouse) : int \{static\}\l}", fillcolor="#DDEBFA"];
+    item [label="{StockItem|- code, name : String\l- category : Category\l- quantity : int\l|+ increase(int) : void\l+ decrease(int) : void\l+ equals(Object) : boolean\l+ hashCode() : int\l}"];
+    move [label="{«record» StockMovement|+ itemCode : String\l+ type : MovementType\l+ quantity : int\l+ shortfall : int\l}", fillcolor="#DDEBFA"];
+    cat [label="{«enum» Category|COMPUTER\lDISPLAY\lPERIPHERAL\lNETWORK\l}"];
+    type [label="{«enum» MovementType|RECEIVE\lISSUE\l}"];
+    check -> wh [style=dashed, arrowhead=open];
+    wh -> item [arrowtail=odiamond, dir=both, arrowhead=none, headlabel="0..*"];
+    wh -> move [arrowtail=diamond, dir=both, arrowhead=none, headlabel="0..*"];
+    item -> cat;
+    move -> type;
+    {rank=same; item; move}
+    {rank=same; cat; type}
+}
